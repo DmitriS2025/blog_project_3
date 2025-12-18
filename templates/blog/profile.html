@@ -1,0 +1,71 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Профиль - Мой Блог{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2>👤 Профиль пользователя</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <h4 class="mb-3">Основная информация</h4>
+                        <div class="mb-3">
+                            <label class="form-label">Имя пользователя</label>
+                            {{ user_form.username }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            {{ user_form.email }}
+                        </div>
+                        
+                        <h4 class="mb-3 mt-4">Дополнительная информация</h4>
+                        <div class="mb-3">
+                            <label class="form-label">Биография</label>
+                            {{ profile_form.bio }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Веб-сайт</label>
+                            {{ profile_form.website }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Аватар</label>
+                            {{ profile_form.avatar }}
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Сохранить изменения
+                            </button>
+                            <a href="{% url 'home' %}" class="btn btn-outline-secondary">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📊 Статистика</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+                    <p><strong>Email:</strong> {{ user.email|default:"Не указан" }}</p>
+                    <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+                    <hr>
+                    <a href="{% url 'user_posts' user.username %}" class="btn btn-outline-primary">
+                        Мои записи ({{ user.post_set.count }})
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
